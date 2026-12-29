@@ -45,6 +45,9 @@
 | `rules/brief-writing.md` 「기획서에 쓰는 것 · 쓰지 않는 것」 | 기획서 · 화면 목록 · 로드맵 항목에 무엇을 쓰고, 무엇을 다른 곳에 맡기는지 확인합니다 |
 | 고치려는 영역의 규칙 | 기획서는 `brief/README.md` · `rules/brief-writing.md`, 자료의 지위와 고치는 순서는 `rules/management.md`, 로드맵 항목은 `rules/roadmap-workflow.md`, 여러 기획서가 함께 쓰는 시스템 규칙은 `rules/system-documents.md` |
 
+스펙을 바꾸겠다고 하거나 바꾸면 어떨지 물으면, 고치기 전에 `rules/update-spec-check.md`와 `rules/update-spec-check-{프로젝트}.md`를 읽고
+고려할 것을 찾아 알립니다. 따로 부탁하지 않아도 매번 합니다.
+
 ## 2. 중앙 규칙
 
 이 저장소의 규칙은 두 곳에서 받은 사본입니다. `python3 scripts/receive.py` 한 번으로 함께 받습니다. 새 판이 생기면 이 저장소에 PR로 옵니다.
