@@ -1,0 +1,10 @@
+{
+  "name": "RSJ-Project-Product",
+  "subtitle": "모든 프로젝트가 받아 쓰는 기획 틀 · 규칙 · 도구",
+  "repo": "https://github.com/RyuSeoJin/RSJ-Project-Product",
+  "visibility": "public",
+  "project_roots": [
+    "projects"
+  ],
+  "modules": []
+}

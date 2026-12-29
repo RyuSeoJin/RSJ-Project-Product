@@ -1,0 +1,12 @@
+{
+  "name": "",
+  "service_name": "",
+  "company": "",
+  "repo": "",
+  "branch": "main",
+  "assets_repo": "",
+  "apps": [],
+  "devices": [
+    {"id": "phone", "name": "휴대폰", "width": 402, "height": 874}
+  ]
+}

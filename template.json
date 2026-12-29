@@ -1,0 +1,35 @@
+{
+  "_설명": "template/의 파일을 두 가지로 나눕니다. mine = 프로젝트 것(처음에만 복사) · 나머지는 모두 공용(받을 때마다 틀과 같아짐). keep = 공용 문서 가운데 프로젝트가 채우는 표가 있는 절 · fill = new가 이름 · 날짜를 채우는 파일 · after = 받은 뒤 돌릴 것",
+  "name": "RSJ-Project-Product",
+  "repo": "https://github.com/RyuSeoJin/RSJ-Project-Product",
+  "mine": [
+    "AGENTS.md",
+    "README.md",
+    "project.json",
+    "workspace.json",
+    "change-log.md",
+    "remaining-work.md",
+    ".gitignore",
+    ".gitattributes",
+    "brief/*",
+    "roadmap/*",
+    "rules/dictionary.md",
+    "standards/*",
+    "change-review/pending.md",
+    "scripts/hub/config.json",
+    ".github/workflows/receive.yml"
+  ],
+  "keep": {
+    "rules/brief-writing.md": [
+      "3. 정책 ID"
+    ]
+  },
+  "fill": [
+    "AGENTS.md",
+    "workspace.json",
+    "change-log.md"
+  ],
+  "after": [
+    "python3 scripts/build.py"
+  ]
+}

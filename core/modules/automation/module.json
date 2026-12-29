@@ -1,0 +1,8 @@
+{
+  "scope": "project",
+  "group": "qa",
+  "creates": [
+    "automation/tests",
+    "automation/result"
+  ]
+}

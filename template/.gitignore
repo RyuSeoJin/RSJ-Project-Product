@@ -1,0 +1,13 @@
+# 재생성 가능한 기획서 PPT
+google-slides/
+
+# 화면 제출 묶음의 열람 사이트 — scripts/screens/build_screen_site.py가 만듭니다
+/screen-site/
+
+# 파이썬 실행 캐시
+__pycache__/
+
+# GitHub에서 받은 파일 · 정책 시트
+/.cache/
+
+.DS_Store

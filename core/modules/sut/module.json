@@ -1,0 +1,8 @@
+{
+  "scope": "project",
+  "group": "qa",
+  "creates": [
+    "sut",
+    "spec/sut-design"
+  ]
+}

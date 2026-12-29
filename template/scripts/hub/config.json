@@ -1,0 +1,13 @@
+{
+  "statuses": [
+    {"id": "draft", "label": "작업 중"},
+    {"id": "review", "label": "검토"},
+    {"id": "final", "label": "확정"}
+  ],
+  "tools": [
+    {"id": "claude-design", "label": "Claude Design"},
+    {"id": "photoshop", "label": "포토샵"},
+    {"id": "figma", "label": "피그마"},
+    {"id": "other", "label": "기타"}
+  ]
+}

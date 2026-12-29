@@ -1,0 +1,31 @@
+# 틀 저장소(RSJ-Project-Product)에 새 판이 있으면 받아서 이 저장소에 PR로 올립니다. 합치는 것은 사람이 정합니다.
+# 바로 돌리려면 GitHub의 Actions 탭에서 이 작업을 고르고 「Run workflow」를 누릅니다.
+name: 틀 새 판 받기
+
+on:
+  schedule:
+    - cron: "37 22 * * *"   # 매일 오전 7시 37분(한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  receive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: 받아서 PR 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEMPLATE_TOKEN: ${{ secrets.TEMPLATE_TOKEN }}   # 틀 저장소가 비공개일 때만 필요
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/receive.py --pr

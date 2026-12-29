@@ -1,0 +1,10 @@
+{
+  "name": "{저장소 이름}",
+  "subtitle": "{프로젝트 이름} 기획",
+  "repo": "https://github.com/{조직/저장소}",
+  "visibility": "private",
+  "project_roots": [
+    "projects"
+  ],
+  "modules": []
+}

@@ -1,0 +1,28 @@
+# 중앙 규칙(rsj-centralized-control)에 새 판이 있으면 core/로 받아 이 저장소에 PR로 올립니다.
+# 합치면 다음 날 프로젝트 저장소들에 다시 PR이 갑니다.
+name: 중앙 규칙 새 판 받기
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 매일 오전 6시 17분(한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  receive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: 받아서 PR 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/receive_core.py --pr

@@ -1,0 +1,38 @@
+# 합치기 전 검사 — 프로젝트로 나가는 틀이 깨지거나, 이력 없이 바뀌는 것을 막습니다.
+name: 틀 검사
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: 틀을 바꾸면서 이력을 남겼는가
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          if echo "$changed" | grep -qE '^(template|core)/|^template\.json$' && ! echo "$changed" | grep -qx 'repo-change-log.md'; then
+            echo "::error::template/이나 core/를 바꾸면 repo-change-log.md에 「받는 쪽 할 일」과 함께 한 항목을 더합니다."
+            exit 1
+          fi
+      - name: 받기 도구 시험
+        run: python3 -m unittest discover -s tests
+      - name: 기획서 검사와 화면 시안 도구 시험
+        run: |
+          python3 template/scripts/build.py --check
+          python3 template/scripts/hub/test_hub.py
+      - name: 중앙 규칙 검사
+        run: python3 core/base/scripts/check_rules.py

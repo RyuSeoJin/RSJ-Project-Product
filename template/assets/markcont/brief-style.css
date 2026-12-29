@@ -1,0 +1,21 @@
+/* markcont 문서 스타일 — 기획서(brief/)
+   쓰는 법: markcont 보기 설정(Aa) → 문서 스타일 → 관리… → CSS 파일 불러오기…로 이 파일을 불러오고,
+            적용할 곳을 「폴더 · brief」로 고릅니다(markcont 1.11.0 이상 · 보는 사람마다 한 번).
+
+   노출 위치(```노출) 블록의 줄은 markcont가 세 부분으로 나눠 그립니다.
+     「{행동} → {열리는 UI} ({설명})」 · 「{조건} → {노출되는 UI}」
+       - → 앞            = 유저가 하는 동작 또는 조건 → 파랑
+       - 줄 끝 괄호      = 되풀이 · 순서 · 자리 같은 설명(조건은 두지 않음) → 주황
+       - 진입 표시 괄호  「(들어오는 곳: …)」은 조건이 아니라 회색 그대로
+   작성 규칙: rules/brief-writing.md 「유저가 보는 화면」 */
+
+.markdown-body .ut-trigger { color: var(--c-blue); font-weight: 600; }
+.markdown-body .ut-trigger + .ut-arrow { color: var(--c-blue); }
+.markdown-body .ut-note { color: var(--c-amber); font-size: .88em; }
+.markdown-body .ut-row[data-t="entry"] .ut-note { color: var(--muted); }
+
+/* 범례 끝에 색 뜻을 붙임 */
+.markdown-body .ut-legend::after {
+  content: "파랑 글자 = 유저 동작 · 조건 · 주황 글자 = 줄 끝 설명";
+  color: var(--muted);
+}
